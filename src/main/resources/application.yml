@@ -1,0 +1,33 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: blog-app
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/blog_app
+    username: root
+    password: Mysql@2197Kol
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+#jwt related properties
+security:
+  jwt:
+    secret: my-super-secret-key-that-is-long-enough-@21071997ckadyskabbuhnbifdufihk
+    access-token-expire-time: 600000
+    refresh-token-expire-time: 3600000
+    issuer: blog-app
+
+logging:
+  level:
+    com.rjcompany: DEBUG
+    org.springframework.security: DEBUG
